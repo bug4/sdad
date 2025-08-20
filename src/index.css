@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-track-black {
+  scrollbar-color: rgba(255, 215, 0, 0.3) #000;
+}
+
+.scrollbar-thumb-yellow-500\/30 {
+  scrollbar-color: rgba(255, 215, 0, 0.3) #000;
+}
+
+/* Webkit scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.5);
+}
+
+/* Custom utilities */
+@layer utilities {
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 5px currentColor, inset 0 0 5px currentColor;
+  }
+}
+
+/* Terminal animation effects */
+@keyframes terminal-glow {
+  0%, 100% {
+    text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 15px #FFD700;
+  }
+  50% {
+    text-shadow: 0 0 2px #FFD700, 0 0 5px #FFD700, 0 0 8px #FFD700;
+  }
+}
+
+.terminal-glow {
+  animation: terminal-glow 2s ease-in-out infinite;
+}
+
+/* Matrix effect enhancement */
+@keyframes matrix-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-100vh);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh);
+  }
+}
+
+/* Custom font for terminal aesthetic */
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: #000;
+  color: #FFD700;
+  overflow-x: hidden;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hide default input styles and create custom terminal input */
+input[type="text"] {
+  caret-color: #FFD700;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.5);
+}
